@@ -130,7 +130,8 @@ export function createHandler({ env = process.env, store: injectedStore, now, no
     const body = await readJson(req)
 
     const key = `rl:login:${clientIp(req)}`
-    const account = body.role === 'admin' ? `admin:${String(body.username ?? '').slice(0, 60).toLowerCase()}` : `student:${String(body.identifier ?? '').replace(/\D/g, '').slice(-10)}`
+    const plain = (v) => (typeof v === 'string' ? v : '') // objects, arrays and numbers must never be turned into text
+    const account = body.role === 'admin' ? `admin:${plain(body.username).slice(0, 60).toLowerCase()}` : `student:${plain(body.identifier).replace(/\D/g, '').slice(-10)}`
     const accountKey = `rl:acct:${account}`
     const tooMany = new HttpError(429, 'Too many sign-in attempts. Please wait 15 minutes and try again.')
     if ((await store.incr(key, LOGIN_WINDOW)) > MAX_LOGIN_ATTEMPTS) throw tooMany

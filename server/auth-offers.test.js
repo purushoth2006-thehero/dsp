@@ -80,3 +80,21 @@ describe('offers', () => {
     expect((await call('POST', '/api/offers', { title: 'Fine', details: 'z'.repeat(301) }, cookie)).status).toBe(400)
   })
 })
+
+describe('odd values in the sign-in form', () => {
+  beforeEach(() => start({}))
+  afterEach(() => api.close())
+
+  it('answers 400 or 401, never a server error, for objects, arrays, numbers and broken toString values', async () => {
+    const odd = [{ toString: 'x' }, { $ne: null }, ['9000000001'], 9000000001, true, null, { __proto__: { admin: true } }]
+    for (const v of odd) {
+      for (const body of [
+        { role: 'customer', identifier: v, password: v }, { role: 'admin', username: v, password: v },
+        { role: 'customer', identifier: '9000000001', password: v }, { role: 'admin', username: 'admin', password: v },
+      ]) {
+        const res = await post('/api/login', body)
+        expect([400, 401, 429]).toContain(res.status)
+      }
+    }
+  })
+})
