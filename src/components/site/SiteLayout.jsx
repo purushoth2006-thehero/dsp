@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { NavLink, Link, Outlet } from 'react-router-dom'
+import { NavLink, Link, Outlet, useLocation } from 'react-router-dom'
+import SiteEffects from '../../anim/SiteEffects.jsx'
 import { homeFor, useApp } from '../../state/appContext.js'
 import SiteLoader from './SiteLoader.jsx'
 import useSiteReady from './useSiteReady.js'
@@ -23,6 +24,7 @@ const MENU = [
   { to: '/contact', label: 'Contact Us' },
   { to: '/social', label: 'Social Media' },
   { to: '/game', label: 'Drive' },
+  { to: '/animations', label: 'Animations' },
   { to: '/report', label: 'Report a bug' },
 ]
 
@@ -31,6 +33,7 @@ export default function SiteLayout() {
   const { session } = useApp()
   const [open, setOpen] = useState(false)
   const ready = useSiteReady()
+  const { pathname } = useLocation()
   useEffect(() => {
     if (!open) return undefined
     const onKey = (e) => { if (e.key === 'Escape') setOpen(false) }
@@ -40,6 +43,7 @@ export default function SiteLayout() {
   if (!ready) return <SiteLoader />
   return (
     <div className="site">
+      <SiteEffects />
       <header className="site-top">
         <div className="site-top-left">
           <button type="button" className="menu-btn" aria-label="Menu" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen((o) => !o)}>
@@ -74,7 +78,7 @@ export default function SiteLayout() {
             </NavLink>
           ))}
         </nav>
-        <main className="site-content">
+        <main key={pathname} className={`site-content${pathname === '/game' ? '' : ' page-in'}`}>
           <Outlet />
         </main>
       </div>

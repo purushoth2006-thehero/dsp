@@ -8,6 +8,7 @@ import '@fontsource/barlow/latin-600.css'
 import '@fontsource/barlow/latin-700.css'
 import './styles.css'
 import './site.css'
+import './anim/anim.css'
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>

@@ -28,7 +28,7 @@ export function HomePage() {
         </ul>
       </section>
       <section className="info-grid">
-        <div className="card wide">
+        <div className="card wide" data-reveal="left">
           <h2>About us</h2>
           <ul className="lines">
             <li>Teaching driving since {SINCE}</li>
@@ -37,7 +37,7 @@ export function HomePage() {
             <li>Best driving school in Mahindra World City and the nearby areas</li>
           </ul>
         </div>
-        <div className="card">
+        <div className="card" data-reveal="right" style={{ "--d": "120ms" }}>
           <h2>Book online</h2>
           <ul className="lines">
             <li>Sign in at the Students Corner</li>
